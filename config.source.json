@@ -48,6 +48,7 @@
       {"rule_set": ["meta-google-gemini"], "server": "doh-google"},
       {"rule_set": ["meta-google-play"], "server": "doh-google"},
       {"domain": ["accounts.google.com", "android.clients.google.com", "android.googleapis.com", "android.apis.google.com", "oauth2.googleapis.com", "mtalk.google.com", "checkin.gstatic.com"], "server": "doh-google"},
+      {"domain": ["conn-service-cn-04.allawntech.com", "conn-service-cn-05.allawntech.com"], "server": "bootstrap-local-dns"},
       {"rule_set": ["lyc-geosite-ads", "hagezi-light"], "server": "doh-cloudflare"},
       {"rule_set": ["meta-youtube"], "server": "doh-google"},
       {"rule_set": ["meta-google"], "server": "doh-google"},
@@ -63,7 +64,7 @@
         ],
         "server": "bootstrap-local-dns"
       },
-      {"domain": ["connect.rom.miui.com", "connectivitycheck.platform.hicloud.com"], "server": "bootstrap-local-dns"},
+      {"domain": ["connect.rom.miui.com", "connectivitycheck.platform.hicloud.com", "conn1.oppomobile.com", "conn2.oppomobile.com", "wifi.vivo.com.cn", "connectivity.samsung.com.cn", "connectivitycheck.platform.hihonorcloud.com"], "server": "bootstrap-local-dns"},
       {"rule_set": ["meta-connectivity-check", "meta-speedtest"], "server": "doh-google"},
       {"rule_set": ["meta-openai"], "server": "doh-google"},
       {"rule_set": ["meta-xai"], "server": "doh-google"},
@@ -285,6 +286,7 @@
       {"rule_set": ["meta-google-gemini"], "outbound": "ai-gemini"},
       {"rule_set": ["meta-google-play"], "outbound": "google-proxy"},
       {"domain": ["accounts.google.com", "android.clients.google.com", "android.googleapis.com", "android.apis.google.com", "oauth2.googleapis.com", "mtalk.google.com", "checkin.gstatic.com"], "outbound": "google-proxy"},
+      {"domain": ["conn-service-cn-04.allawntech.com", "conn-service-cn-05.allawntech.com"], "outbound": "cn-direct"},
       {"rule_set": ["lyc-geosite-ads", "hagezi-light"], "outbound": "ad-block"},
       {"rule_set": ["meta-youtube"], "outbound": "youtube-proxy"},
       {"rule_set": ["meta-google"], "outbound": "google-proxy"},
@@ -301,7 +303,7 @@
         ],
         "outbound": "cn-direct"
       },
-      {"domain": ["connect.rom.miui.com", "connectivitycheck.platform.hicloud.com"], "outbound": "cn-direct"},
+      {"domain": ["connect.rom.miui.com", "connectivitycheck.platform.hicloud.com", "conn1.oppomobile.com", "conn2.oppomobile.com", "wifi.vivo.com.cn", "connectivity.samsung.com.cn", "connectivitycheck.platform.hihonorcloud.com"], "outbound": "cn-direct"},
       {"rule_set": ["meta-connectivity-check", "meta-speedtest"], "outbound": "network-test"},
       {"rule_set": ["meta-openai"], "outbound": "ai-chatgpt"},
       {"rule_set": ["meta-xai"], "outbound": "ai-grok"},

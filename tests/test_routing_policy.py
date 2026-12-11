@@ -15,6 +15,12 @@ BLOCKED_DOMAINS = (
     "gateway-papa.cloud.weizhi.com",
 )
 PORT_BLOCK_DOMAIN = "dm.wo.com.cn"
+OPLUS_PROBES = ("conn-service-cn-04.allawntech.com", "conn-service-cn-05.allawntech.com")
+DOMESTIC_PROBES = (
+    "connect.rom.miui.com", "connectivitycheck.platform.hicloud.com",
+    "conn1.oppomobile.com", "conn2.oppomobile.com", "wifi.vivo.com.cn",
+    "connectivity.samsung.com.cn", "connectivitycheck.platform.hihonorcloud.com",
+)
 EDUCATION_SUFFIXES = (
     "edu.cn", "moe.gov.cn", "chsi.com.cn", "smartedu.cn", "neea.cn", "ncss.cn",
     "icourse163.org", "icourses.cn", "xuetangx.com", "yuketang.cn", "chaoxing.com",
@@ -102,6 +108,33 @@ class RoutingPolicyTests(unittest.TestCase):
                     self.config, domain=domain, port=18080, protocol="dns",
                     mode=mode, network=network,
                 ), "hijack-dns")
+
+    def test_domestic_probes_precede_their_conflicting_classifiers(self):
+        for domain in OPLUS_PROBES + DOMESTIC_PROBES:
+            tag = "hagezi-light" if domain in OPLUS_PROBES else "meta-connectivity-check"
+            tags = (tag,) + CN_TAGS
+            for mode, route, dns in (("Rule", "cn-direct", "bootstrap-local-dns"),
+                                     ("Direct", "direct", "bootstrap-local-dns"),
+                                     ("Global", "select", "doh-cloudflare")):
+                with self.subTest(domain=domain, mode=mode):
+                    self.assertEqual(first_action(self.config, domain=domain, tags=tags, mode=mode), route)
+                    self.assertEqual(dns_target(self.config, domain, tags, mode), dns)
+            self.assertEqual(first_action(self.config, domain=domain, port=53), "hijack-dns")
+            self.assertEqual(first_action(self.config, domain=domain, address="192.168.1.10"), "lan")
+            self.assertEqual(first_action(self.config, domain=domain,
+                                          package="com.android.vending"), "google-proxy")
+
+    def test_only_exact_probe_hosts_override_their_classifiers(self):
+        for domain in OPLUS_PROBES + DOMESTIC_PROBES:
+            if domain in OPLUS_PROBES:
+                tag, route, dns = "hagezi-light", "ad-block", "doh-cloudflare"
+            else:
+                tag, route, dns = "meta-connectivity-check", "network-test", "doh-google"
+            for neighbor in ("sub." + domain, "not" + domain, domain + ".example.invalid",
+                             domain.split(".", 1)[1]):
+                with self.subTest(domain=neighbor):
+                    self.assertEqual(first_action(self.config, domain=neighbor, tags=(tag,)), route)
+                    self.assertEqual(dns_target(self.config, neighbor, (tag,)), dns)
 
     def test_education_roots_and_subdomains_use_domestic_route_and_dns(self):
         domains = [prefix + suffix for suffix, prefix in product(

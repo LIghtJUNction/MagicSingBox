@@ -112,6 +112,13 @@
         "server": "doh-google"
       },
       {
+        "domain": [
+          "conn-service-cn-04.allawntech.com",
+          "conn-service-cn-05.allawntech.com"
+        ],
+        "server": "bootstrap-local-dns"
+      },
+      {
         "rule_set": [
           "lyc-geosite-ads",
           "hagezi-light"
@@ -163,7 +170,12 @@
       {
         "domain": [
           "connect.rom.miui.com",
-          "connectivitycheck.platform.hicloud.com"
+          "connectivitycheck.platform.hicloud.com",
+          "conn1.oppomobile.com",
+          "conn2.oppomobile.com",
+          "wifi.vivo.com.cn",
+          "connectivity.samsung.com.cn",
+          "connectivitycheck.platform.hihonorcloud.com"
         ],
         "server": "bootstrap-local-dns"
       },
@@ -1126,6 +1138,13 @@
         "outbound": "google-proxy"
       },
       {
+        "domain": [
+          "conn-service-cn-04.allawntech.com",
+          "conn-service-cn-05.allawntech.com"
+        ],
+        "outbound": "cn-direct"
+      },
+      {
         "rule_set": [
           "lyc-geosite-ads",
           "hagezi-light"
@@ -1191,7 +1210,12 @@
       {
         "domain": [
           "connect.rom.miui.com",
-          "connectivitycheck.platform.hicloud.com"
+          "connectivitycheck.platform.hicloud.com",
+          "conn1.oppomobile.com",
+          "conn2.oppomobile.com",
+          "wifi.vivo.com.cn",
+          "connectivity.samsung.com.cn",
+          "connectivitycheck.platform.hihonorcloud.com"
         ],
         "outbound": "cn-direct"
       },
